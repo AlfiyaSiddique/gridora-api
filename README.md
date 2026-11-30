@@ -3,6 +3,9 @@
 Django REST Framework API for **Gridora**, a warehouse management system with a 5×5 floor (A1 = transfer point, 24 storage locations), role-based access (Admin / Auditor / Technician), pallet load/unload, a shuttle status record and an audit dashboard with 7-day occupancy history.
 
 The UI, the full project documentation (`README.md`, `DESIGN.md`, `AI_USAGE.md`) and the Playwright suite live in the UI repository: **https://github.com/AlfiyaSiddique/gridora-ui**
+
+**Hosted API (base URL):** https://gridora-api-hdj1.onrender.com (readiness: [`/health/`](https://gridora-api-hdj1.onrender.com/health/)). Hosted UI: https://gridora-ui.vercel.app. Every `/api/` endpoint except login requires a token. Sign in through the UI, or `POST /api/auth/login/` and send `Authorization: Token <token>`. The free Render instance sleeps when idle, so the first request can take about a minute.
+
 ## Supported runtime
 
 - **Python 3.12** (developed and tested on 3.12.8; 3.11–3.13 are supported by Django 5.2)
