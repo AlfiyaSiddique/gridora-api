@@ -1,0 +1,41 @@
+# Render Blueprint for the hosted API (free web service).
+# Data lives in an external Neon Postgres database (DATABASE_URL), so the
+# service's ephemeral filesystem never holds durable state.
+services:
+  - type: web
+    name: gridora-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # migrate + seed are idempotent, so running them on every start is safe.
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      python manage.py seed_demo &&
+      gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: WAREHOUSE_TIME_ZONE
+        value: Asia/Kolkata
+      # Set these in the Render dashboard; never commit them.
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: EVAL_ADMIN_USERNAME
+        value: demo_admin
+      - key: EVAL_ADMIN_PASSWORD
+        sync: false
+      - key: EVAL_AUDITOR_USERNAME
+        value: demo_auditor
+      - key: EVAL_AUDITOR_PASSWORD
+        sync: false
+      - key: EVAL_TECHNICIAN_USERNAME
+        value: demo_technician
+      - key: EVAL_TECHNICIAN_PASSWORD
+        sync: false
