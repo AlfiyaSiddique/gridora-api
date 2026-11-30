@@ -2,8 +2,7 @@
 
 Django REST Framework API for **Gridora**, a warehouse management system with a 5×5 floor (A1 = transfer point, 24 storage locations), role-based access (Admin / Auditor / Technician), pallet load/unload, a shuttle status record and an audit dashboard with 7-day occupancy history.
 
-The UI, the full project documentation (`README.md`, `DESIGN.md`, `AI_USAGE.md`) and the Playwright suite live in the UI repository: **https://github.com/&lt;your-github-user&gt;/gridora-ui** <!-- TODO(before submission): replace with the real URL -->
-
+The UI, the full project documentation (`README.md`, `DESIGN.md`, `AI_USAGE.md`) and the Playwright suite live in the UI repository: **https://github.com/AlfiyaSiddique/gridora-ui**
 ## Supported runtime
 
 - **Python 3.12** (developed and tested on 3.12.8; 3.11–3.13 are supported by Django 5.2)
